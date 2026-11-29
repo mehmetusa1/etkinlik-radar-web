@@ -207,6 +207,7 @@
     <section class="form-card">
       <div class="tabs">
         <button type="button" class="tab active" id="tab-sub">Ücretsiz Abone Ol</button>
+        <button type="button" class="tab" id="tab-unsub">Abonelikten Çık</button>
       </div>
 
       <form id="radar-form">
@@ -222,7 +223,7 @@
       </form>
 
       <p class="privacy-note">
-        Abone olunca e-postana bir onay bağlantısı gelir; onaylamadan abone olmazsın. Adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır (6698 sayılı KVKK kapsamında), üçüncü kişilerle paylaşılmaz ve diğer abonelere görünmez. Her e-postanın altındaki bağlantıyla tek tıkla abonelikten çıkabilirsin.
+        Abone olunca e-postana bir onay bağlantısı gelir; onaylamadan abone olmazsın. Adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır (6698 sayılı KVKK kapsamında), üçüncü kişilerle paylaşılmaz ve diğer abonelere görünmez. İstediğin an "Abonelikten Çık" sekmesinden ya da her e-postanın altındaki bağlantıdan çıkabilirsin.
       </p>
     </section>
 
@@ -250,7 +251,9 @@
     // KURULUM: Google Apps Script Web App "/exec" URL'sini aşağıya yapıştır
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvIhp1m_t7D9lDaK5j6hVzUo_DmlyuOMT5VTdASoEWu9dZLCZmkvbdJmAg9o2aeeMQ/exec";
 
-    const mode = "subscribe";
+    let mode = "subscribe";
+    const tabSub = document.getElementById("tab-sub");
+    const tabUnsub = document.getElementById("tab-unsub");
     const nameInput = document.getElementById("name-input");
     const websiteInput = document.getElementById("website-input");
     const emailInput = document.getElementById("email-input");
@@ -263,10 +266,20 @@
       statusBox.textContent = text;
     }
 
-    // Eski e-postalardaki ?unsubscribe=1 linki için yönlendirme
-    if (new URLSearchParams(window.location.search).get("unsubscribe") === "1") {
-      showStatus(false, "Abonelikten çıkmak için aldığın e-postanın altındaki 'abonelikten çıkabilirsin' bağlantısına tıkla.");
+    function setMode(next) {
+      mode = next;
+      statusBox.className = "status";
+      statusBox.textContent = "";
+      const unsub = mode === "unsubscribe";
+      tabSub.classList.toggle("active", !unsub);
+      tabUnsub.classList.toggle("active", unsub);
+      nameInput.style.display = unsub ? "none" : "";
+      submitBtn.textContent = unsub ? "Çıkış Bağlantısı Gönder" : "Abone Ol";
+      submitBtn.classList.toggle("danger", unsub);
     }
+    tabSub.addEventListener("click", () => setMode("subscribe"));
+    tabUnsub.addEventListener("click", () => setMode("unsubscribe"));
+    if (new URLSearchParams(window.location.search).get("unsubscribe") === "1") setMode("unsubscribe");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -283,7 +296,7 @@
       }
 
       submitBtn.disabled = true;
-      const oldLabel = submitBtn.textContent;
+      const oldLabel = submitBtn.textContent; // finally bloğunda geri yüklenir
       submitBtn.textContent = "İşleniyor...";
 
       try {
