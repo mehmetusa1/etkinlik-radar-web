@@ -117,6 +117,9 @@
     .feature p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .feature strong { color: var(--navy); }
     .tag-blue, .tag-purple, .tag-green { color: var(--navy); }
+    .consent { display:flex; gap:10px; align-items:flex-start; margin-top:14px; font-size:12.5px; color:var(--muted); cursor:pointer; }
+    .consent input { flex:0 0 auto; width:16px; height:16px; margin-top:2px; padding:0; accent-color:var(--navy); }
+    .consent a { color:var(--navy); font-weight:600; }
     footer { margin-top: auto; padding-top: 36px; font-size: 12px; font-style: italic; color: var(--muted); }
   </style>
 </head>
@@ -145,11 +148,15 @@
           <input type="email" id="email-input" placeholder="E-posta adresin (ör. ad@gmail.com)" required autocomplete="email" />
           <button type="submit" class="btn" id="submit-btn">Abone Ol</button>
         </div>
+        <label id="consent-row" class="consent">
+          <input type="checkbox" id="consent-input" required />
+          <span><a href="aydinlatma.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum; e-posta adresimin bu amaçla işlenmesine ve yurt dışındaki hizmet sağlayıcılara aktarılmasına açık rıza veriyorum.</span>
+        </label>
         <div id="status-box" class="status" role="status" aria-live="polite"></div>
       </form>
 
       <p class="privacy-note">
-        Abone olunca e-postana bir onay bağlantısı gelir; onaylamadan abone olmazsın. Adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır (6698 sayılı KVKK kapsamında), üçüncü kişilerle paylaşılmaz ve diğer abonelere görünmez. İstediğin an "Abonelikten Çık" sekmesinden ya da her e-postanın altındaki bağlantıdan çıkabilirsin.
+        Abone olunca e-postana bir onay bağlantısı gelir; onaylamadan abone olmazsın. Adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır (<a href="aydinlatma.html" style="color:inherit">KVKK aydınlatma metni</a>), üçüncü kişilerle paylaşılmaz ve diğer abonelere görünmez. İstediğin an "Abonelikten Çık" sekmesinden ya da her e-postanın altındaki bağlantıdan çıkabilirsin.
       </p>
     </section>
 
@@ -222,6 +229,8 @@
       nameInput.style.display = unsub ? "none" : "";
       submitBtn.textContent = unsub ? "Çıkış Bağlantısı Gönder" : "Abone Ol";
       submitBtn.classList.toggle("danger", unsub);
+      document.getElementById("consent-row").style.display = unsub ? "none" : "";
+      document.getElementById("consent-input").required = !unsub;
     }
     tabSub.addEventListener("click", () => setMode("subscribe"));
     tabUnsub.addEventListener("click", () => setMode("unsubscribe"));
