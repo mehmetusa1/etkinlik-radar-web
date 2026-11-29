@@ -207,10 +207,12 @@
     <section class="form-card">
       <div class="tabs">
         <button type="button" class="tab active" id="tab-sub">Ücretsiz Abone Ol</button>
-        <button type="button" class="tab" id="tab-unsub">Abonelikten Çık</button>
       </div>
 
       <form id="radar-form">
+        <!-- Honeypot: insanlar görmez, botlar doldurur -->
+        <input type="text" id="website-input" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"
+               style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
         <div class="row">
           <input type="text" id="name-input" placeholder="Adın (opsiyonel)" autocomplete="name" />
           <input type="email" id="email-input" placeholder="E-posta adresin (ör. ad@gmail.com)" required autocomplete="email" />
@@ -220,7 +222,7 @@
       </form>
 
       <p class="privacy-note">
-        E-posta adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır, üçüncü kişilerle paylaşılmaz ve gönderimler gizli alıcı (BCC) ile yapılır. İstediğin an tek tıkla çıkabilirsin.
+        Abone olunca e-postana bir onay bağlantısı gelir; onaylamadan abone olmazsın. Adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır (6698 sayılı KVKK kapsamında), üçüncü kişilerle paylaşılmaz ve diğer abonelere görünmez. Her e-postanın altındaki bağlantıyla tek tıkla abonelikten çıkabilirsin.
       </p>
     </section>
 
@@ -246,46 +248,24 @@
 
   <script>
     // KURULUM: Google Apps Script Web App "/exec" URL'sini aşağıya yapıştır
-    const APPS_SCRIPT_URL = "BURAYA_GOOGLE_APPS_SCRIPT_EXEC_URL_YAPISTIR";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvIhp1m_t7D9lDaK5j6hVzUo_DmlyuOMT5VTdASoEWu9dZLCZmkvbdJmAg9o2aeeMQ/exec";
 
-    let mode = "subscribe";
-    const tabSub = document.getElementById("tab-sub");
-    const tabUnsub = document.getElementById("tab-unsub");
+    const mode = "subscribe";
     const nameInput = document.getElementById("name-input");
+    const websiteInput = document.getElementById("website-input");
     const emailInput = document.getElementById("email-input");
     const submitBtn = document.getElementById("submit-btn");
     const statusBox = document.getElementById("status-box");
     const form = document.getElementById("radar-form");
 
-    function setMode(nextMode) {
-      mode = nextMode;
-      statusBox.className = "status";
-      statusBox.textContent = "";
-      if (mode === "unsubscribe") {
-        tabSub.classList.remove("active");
-        tabUnsub.classList.add("active");
-        nameInput.style.display = "none";
-        submitBtn.textContent = "Abonelikten Çık";
-        submitBtn.classList.add("danger");
-      } else {
-        tabUnsub.classList.remove("active");
-        tabSub.classList.add("active");
-        nameInput.style.display = "";
-        submitBtn.textContent = "Abone Ol";
-        submitBtn.classList.remove("danger");
-      }
-    }
-
-    tabSub.addEventListener("click", () => setMode("subscribe"));
-    tabUnsub.addEventListener("click", () => setMode("unsubscribe"));
-
-    if (new URLSearchParams(window.location.search).get("unsubscribe") === "1") {
-      setMode("unsubscribe");
-    }
-
     function showStatus(ok, text) {
       statusBox.className = "status " + (ok ? "ok" : "err");
       statusBox.textContent = text;
+    }
+
+    // Eski e-postalardaki ?unsubscribe=1 linki için yönlendirme
+    if (new URLSearchParams(window.location.search).get("unsubscribe") === "1") {
+      showStatus(false, "Abonelikten çıkmak için aldığın e-postanın altındaki 'abonelikten çıkabilirsin' bağlantısına tıkla.");
     }
 
     form.addEventListener("submit", async (e) => {
@@ -311,7 +291,7 @@
         const res = await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ email, name, action: mode }),
+          body: JSON.stringify({ email, name, action: mode, website: websiteInput.value }),
         });
         const data = await res.json();
         if (data && data.ok) {
