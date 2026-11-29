@@ -7,195 +7,130 @@
   <meta name="description" content="Türkiye'deki hackathon, ideathon, datathon, game jam, GDG, Luma, üniversite ve global online hackathon duyurularını her 3 günde bir ücretsiz e-postana al." />
   <style>
     :root {
-      --bg: #0b1020;
-      --card: rgba(20, 27, 49, 0.78);
-      --border: rgba(148, 163, 184, 0.18);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-2: #8b5cf6;
-      --green: #10b981;
-      --danger: #ef4444;
+      --bg: #eeecf0;
+      --navy: #1f2a4d;
+      --navy-2: #2c3e66;
+      --muted: #5b6482;
+      --card: #ffffff;
+      --border: #d9d6df;
+      --ok: #166534;
+      --danger: #b91c1c;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(59, 130, 246, 0.25), transparent 60%),
-        radial-gradient(800px 500px at 90% 0%, rgba(139, 92, 246, 0.22), transparent 60%),
-        radial-gradient(700px 450px at 50% 100%, rgba(16, 185, 129, 0.14), transparent 60%),
-        var(--bg);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Inter, Arial, sans-serif;
+      color: var(--navy);
+      background: var(--bg);
       line-height: 1.55;
     }
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 48px 20px 64px;
-    }
+    .split { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+    @media (min-width: 900px) { .split { grid-template-columns: 1.15fr 0.85fr; } }
+    .wrap { padding: 40px 28px 40px; max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+    @media (min-width: 900px) { .wrap { margin: 0 0 0 auto; padding: 48px 56px; } }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      color: #bfdbfe;
-      background: rgba(59, 130, 246, 0.15);
-      border: 1px solid rgba(59, 130, 246, 0.35);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
     }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
+    .dot { display: none; }
     h1 {
-      margin: 18px 0 12px;
-      font-size: clamp(2rem, 4.8vw, 3.1rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
+      margin: 44px 0 14px;
+      font-size: clamp(2.4rem, 6vw, 3.9rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--navy);
     }
-    .grad {
-      background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .grad { color: var(--navy); }
     .subtitle {
       margin: 0 0 32px;
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 1.05rem;
+      max-width: 520px;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 600;
     }
     .form-card {
       background: var(--card);
       border: 1px solid var(--border);
-      backdrop-filter: blur(14px);
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      padding: 24px;
     }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; }
     .tab {
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 8px 14px;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .tab.active {
-      color: #ffffff;
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(96, 165, 250, 0.6);
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .tab.active { color: #ffffff; background: var(--navy); border-color: var(--navy); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; }
     input {
       flex: 1 1 240px;
       padding: 14px 16px;
-      border-radius: 12px;
+      border-radius: 4px;
       border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.85);
-      color: var(--text);
+      background: #faf9fb;
+      color: var(--navy);
       font-size: 15px;
       outline: none;
       transition: border-color 0.15s ease;
     }
-    input:focus {
-      border-color: #60a5fa;
-    }
-    input::placeholder {
-      color: #64748b;
-    }
+    input:focus { border-color: var(--navy); }
+    input::placeholder { color: #8a90a8; }
     .btn {
       flex: 0 0 auto;
       padding: 14px 24px;
       border: none;
-      border-radius: 12px;
-      font-size: 15px;
+      border-radius: 4px;
+      font-size: 14px;
       font-weight: 700;
       color: #ffffff;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      background: var(--navy);
+      transition: background 0.15s ease;
     }
-    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-    .btn.danger {
-      background: linear-gradient(135deg, #dc2626, #ef4444);
+    .btn:hover { background: var(--navy-2); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn.danger { background: var(--danger); }
+    .status { margin-top: 14px; padding: 12px 14px; border-radius: 4px; font-size: 14px; display: none; }
+    .status.ok { display: block; background: #e7f3ea; border: 1px solid #a8d5b3; color: var(--ok); }
+    .status.err { display: block; background: #fbeaea; border: 1px solid #efb4b4; color: var(--danger); }
+    .privacy-note { margin: 14px 0 0; font-size: 12px; color: var(--muted); font-style: italic; }
+    .right {
+      background:
+        linear-gradient(160deg, rgba(31,42,77,0.92), rgba(44,62,102,0.86)),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 44px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 44px),
+        var(--navy);
+      color: #ffffff;
+      padding: 40px 28px;
+      display: flex;
+      align-items: center;
     }
-    .status {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 14px;
-      display: none;
-    }
-    .status.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-    .status.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-    .privacy-note {
-      margin: 14px 0 0;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-      margin-top: 32px;
-    }
-    .feature {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .feature h3 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
-    }
-    .feature p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .tag-blue { color: #60a5fa; }
-    .tag-purple { color: #c084fc; }
-    .tag-green { color: #34d399; }
-    footer {
-      margin-top: 44px;
-      text-align: center;
-      font-size: 12.5px;
-      color: #64748b;
-    }
+    @media (min-width: 900px) { .right { padding: 48px 48px; } }
+    .grid { display: grid; gap: 28px; margin: 0; width: 100%; }
+    .right-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; margin: 0 0 8px; }
+    .feature { background: transparent; border: none; border-top: 1px solid rgba(255,255,255,0.25); padding: 16px 0 0; }
+    .feature h3 { margin: 0 0 6px; font-size: 18px; font-weight: 500; color: #ffffff; }
+    .feature p { margin: 0; font-size: 14px; color: rgba(255,255,255,0.8); }
+    .feature strong { color: #ffffff; }
+    .tag-blue, .tag-purple, .tag-green { color: #ffffff; }
+    footer { margin-top: auto; padding-top: 36px; font-size: 12px; font-style: italic; color: var(--muted); }
   </style>
 </head>
 <body>
+  <div class="split">
   <main class="wrap">
     <div class="badge"><span class="dot"></span> Her 3 günde bir otomatik &amp; %100 ücretsiz</div>
     <h1>Türkiye'deki <span class="grad">Hackathon &amp; Teknoloji Etkinliklerini</span> Kaçırma</h1>
@@ -227,7 +162,14 @@
       </p>
     </section>
 
+
+    <footer>
+      Etkinlik Radar &bull; Otomatik Türkiye &amp; Global Online Teknoloji Bülteni
+    </footer>
+  </main>
+  <aside class="right">
     <section class="grid">
+      <p class="right-label">Bültende neler var</p>
       <article class="feature">
         <h3 class="tag-blue">🏆 Türkiye Yarışmaları</h3>
         <p>Hackathon, ideathon, datathon, game jam, vaka (case) yarışmaları, startup challenge ve CTF duyuruları.</p>
@@ -241,11 +183,8 @@
         <p>Devpost, MLH Digital Only, DoraHacks, Lablab.ai, CTFtime ve itch.io'dan yalnızca <strong>online</strong> katılınabilen global yarışmalar.</p>
       </article>
     </section>
-
-    <footer>
-      Etkinlik Radar &bull; Otomatik Türkiye &amp; Global Online Teknoloji Bülteni
-    </footer>
-  </main>
+  </aside>
+  </div>
 
   <script>
     // KURULUM: Google Apps Script Web App "/exec" URL'sini aşağıya yapıştır
