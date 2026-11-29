@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etkinlik Radar — Türkiye Teknoloji, Hackathon &amp; Global Online Bülteni</title>
+  <meta name="description" content="Türkiye'deki hackathon, ideathon, datathon, game jam, GDG, Luma, üniversite ve global online hackathon duyurularını her 3 günde bir ücretsiz e-postana al." />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: rgba(20, 27, 49, 0.78);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --green: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(59, 130, 246, 0.25), transparent 60%),
+        radial-gradient(800px 500px at 90% 0%, rgba(139, 92, 246, 0.22), transparent 60%),
+        radial-gradient(700px 450px at 50% 100%, rgba(16, 185, 129, 0.14), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(2rem, 4.8vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .grad {
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      margin: 0 0 32px;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab.active {
+      color: #ffffff;
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(96, 165, 250, 0.6);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    input {
+      flex: 1 1 240px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus {
+      border-color: #60a5fa;
+    }
+    input::placeholder {
+      color: #64748b;
+    }
+    .btn {
+      flex: 0 0 auto;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn.danger {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+    }
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .status.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .privacy-note {
+      margin: 14px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .feature h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+    }
+    .feature p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .tag-blue { color: #60a5fa; }
+    .tag-purple { color: #c084fc; }
+    .tag-green { color: #34d399; }
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge"><span class="dot"></span> Her 3 günde bir otomatik &amp; %100 ücretsiz</div>
+    <h1>Türkiye'deki <span class="grad">Hackathon &amp; Teknoloji Etkinliklerini</span> Kaçırma</h1>
+    <p class="subtitle">
+      Hackathon, ideathon, datathon, game jam, CTF, GDG/DevFest, Luma AI buluşmaları, üniversite kulüp zirveleri ve
+      <strong>sadece online global hackathonlar</strong> — hepsi tek bir temiz özet e-postada, spam yok.
+    </p>
+
+    <section class="form-card">
+      <div class="tabs">
+        <button type="button" class="tab active" id="tab-sub">Ücretsiz Abone Ol</button>
+        <button type="button" class="tab" id="tab-unsub">Abonelikten Çık</button>
+      </div>
+
+      <form id="radar-form">
+        <div class="row">
+          <input type="text" id="name-input" placeholder="Adın (opsiyonel)" autocomplete="name" />
+          <input type="email" id="email-input" placeholder="E-posta adresin (ör. ad@gmail.com)" required autocomplete="email" />
+          <button type="submit" class="btn" id="submit-btn">Abone Ol</button>
+        </div>
+        <div id="status-box" class="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <p class="privacy-note">
+        E-posta adresin yalnızca 3 günde bir etkinlik özeti göndermek için kullanılır, üçüncü kişilerle paylaşılmaz ve gönderimler gizli alıcı (BCC) ile yapılır. İstediğin an tek tıkla çıkabilirsin.
+      </p>
+    </section>
+
+    <section class="grid">
+      <article class="feature">
+        <h3 class="tag-blue">🏆 Türkiye Yarışmaları</h3>
+        <p>Hackathon, ideathon, datathon, game jam, vaka (case) yarışmaları, startup challenge ve CTF duyuruları.</p>
+      </article>
+      <article class="feature">
+        <h3 class="tag-purple">🚀 Zirve, Meetup &amp; Üniversiteler</h3>
+        <p>Google GDG / DevFest, Luma İstanbul–Ankara–İzmir, HSD, Etkin Kampüs, Boomerang, Coderspace, Youthall, Demo Day ve bootcampler.</p>
+      </article>
+      <article class="feature">
+        <h3 class="tag-green">🌍 Global Online Hackathonlar</h3>
+        <p>Devpost, MLH Digital Only, DoraHacks, Lablab.ai, CTFtime ve itch.io'dan yalnızca <strong>online</strong> katılınabilen global yarışmalar.</p>
+      </article>
+    </section>
+
+    <footer>
+      Etkinlik Radar &bull; Otomatik Türkiye &amp; Global Online Teknoloji Bülteni
+    </footer>
+  </main>
+
+  <script>
+    // KURULUM: Google Apps Script Web App "/exec" URL'sini aşağıya yapıştır
+    const APPS_SCRIPT_URL = "BURAYA_GOOGLE_APPS_SCRIPT_EXEC_URL_YAPISTIR";
+
+    let mode = "subscribe";
+    const tabSub = document.getElementById("tab-sub");
+    const tabUnsub = document.getElementById("tab-unsub");
+    const nameInput = document.getElementById("name-input");
+    const emailInput = document.getElementById("email-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusBox = document.getElementById("status-box");
+    const form = document.getElementById("radar-form");
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      statusBox.className = "status";
+      statusBox.textContent = "";
+      if (mode === "unsubscribe") {
+        tabSub.classList.remove("active");
+        tabUnsub.classList.add("active");
+        nameInput.style.display = "none";
+        submitBtn.textContent = "Abonelikten Çık";
+        submitBtn.classList.add("danger");
+      } else {
+        tabUnsub.classList.remove("active");
+        tabSub.classList.add("active");
+        nameInput.style.display = "";
+        submitBtn.textContent = "Abone Ol";
+        submitBtn.classList.remove("danger");
+      }
+    }
+
+    tabSub.addEventListener("click", () => setMode("subscribe"));
+    tabUnsub.addEventListener("click", () => setMode("unsubscribe"));
+
+    if (new URLSearchParams(window.location.search).get("unsubscribe") === "1") {
+      setMode("unsubscribe");
+    }
+
+    function showStatus(ok, text) {
+      statusBox.className = "status " + (ok ? "ok" : "err");
+      statusBox.textContent = text;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const name = nameInput.value.trim();
+
+      if (!email) {
+        showStatus(false, "Lütfen geçerli bir e-posta adresi gir.");
+        return;
+      }
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("BURAYA_GOOGLE_APPS_SCRIPT")) {
+        showStatus(false, "Abonelik bağlantısı henüz aktif edilmedi (yönetici kurulumu bekleniyor).");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const oldLabel = submitBtn.textContent;
+      submitBtn.textContent = "İşleniyor...";
+
+      try {
+        // text/plain kullanarak Google Apps Script CORS preflight engelini aşarız
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ email, name, action: mode }),
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showStatus(true, data.message || "İşlem tamamlandı!");
+          if (mode === "subscribe") {
+            emailInput.value = "";
+            nameInput.value = "";
+          }
+        } else {
+          showStatus(false, (data && data.message) || "İşlem tamamlanamadı, lütfen tekrar dene.");
+        }
+      } catch (err) {
+        showStatus(false, "Sunucuya bağlanılamadı. Lütfen birkaç saniye sonra tekrar dene.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldLabel;
+      }
+    });
+  </script>
+</body>
+</html>
